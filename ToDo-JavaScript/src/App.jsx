@@ -4,30 +4,19 @@
 
 import { useState, useEffect } from 'react'
 import './App.css'
-import InputForm from './InputForm'
-import EditForm from './EditForm'
-import Filter from './Filter'
+import { STATUS, FILTER } from "./constants"
+import InputForm from './components/InputForm'
+import EditForm from './components/EditForm'
+import Filter from './components/Filter'
 
 function App() {
 
   // ToDo 初期設定
   const [todos, setTodos] = useState([
-    { id: 1, status: "notStarted", title: "りんご" },
-    { id: 2, status: "inProgress", title: "バナナ" },
-    { id: 3, status: "done", title: "パイナップル" },
+    { id: 1, status: STATUS.NOT_STARTED, title: "りんご" },
+    { id: 2, status: STATUS.IN_PROGRESS, title: "バナナ" },
+    { id: 3, status: STATUS.DONE, title: "パイナップル" },
   ])
-
-  // 入力フォーム用
-  const [todoTitle, setTodoTitle] = useState("")
-
-  const handleAddTodo = () => {
-      if (!todoTitle.trim()) return
-      setTodos([
-        ...todos,
-        { id: Date.now(), title: todoTitle.trim(), status: "notStarted" },
-      ])
-      setTodoTitle("")
-  }
 
   const [newTitle, setNewTitle] = useState("")
 
@@ -54,8 +43,8 @@ function App() {
   const [editId, setEditId] = useState(null)
 
   // フィルタリング
-  const [filteredTodos, setFilteredTodos] = useState([])
-  const [filter, setFilter] = useState("all")
+ const [filteredTodos, setFilteredTodos] = useState([])
+ const [filter, setFilter] = useState(FILTER.ALL)
 
   // ToDo 削除
   const handleDeleteTodo = (targetTodo) => {
@@ -81,29 +70,30 @@ function App() {
   // フィルタリング処理
   useEffect(() => {
     switch (filter) {
-      case "notStarted":
-        setFilteredTodos(todos.filter((todo) => todo.status === "notStarted"))
+      case FILTER.NOT_STARTED:
+        setFilteredTodos(todos.filter((todo) => todo.status === STATUS.NOT_STARTED))
         break
-      case "inProgress":
-        setFilteredTodos(todos.filter((todo) => todo.status === "inProgress"))
+      case FILTER.IN_PROGRESS:
+        setFilteredTodos(todos.filter((todo) => todo.status === STATUS.IN_PROGRESS))
         break
-      case "done":
-        setFilteredTodos(todos.filter((todo) => todo.status === "done"))
+      case FILTER.DONE:
+        setFilteredTodos(todos.filter((todo) => todo.status === STATUS.DONE))
         break
       default:
         setFilteredTodos(todos)
     }
   }, [filter, todos])
 
+
   return (
+
     <div className="App">
 
       {/* 入力・編集フォーム */}
       {!isEditable ? (
         <InputForm
-            todoTitle={todoTitle}
-            setTodoTitle={setTodoTitle}
-            handleAddTodo={handleAddTodo}
+            todos={todos}
+            setTodos={setTodos}
         />
       ) : (
         <EditForm
@@ -126,9 +116,9 @@ function App() {
               value={todo.status}
               onChange={(e) => handleStatusChange(todo, e)}
             >
-              <option value="notStarted">未着手</option>
-              <option value="inProgress">作業中</option>
-              <option value="done">完了</option>
+              <option value={STATUS.NOT_STARTED}>未着手</option>
+              <option value={STATUS.IN_PROGRESS}>作業中</option>
+              <option value={STATUS.DONE}>完了</option>
             </select>
             <button onClick={() => handleOpenEditForm(todo)}>編集</button>
             <button onClick={() => handleDeleteTodo(todo)}>削除</button>

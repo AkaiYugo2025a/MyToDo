@@ -1,11 +1,13 @@
 ////////////////////////////////////////////////////////
 // EditForm
 ////////////////////////////////////////////////////////
+import { useState } from 'react'
 
 // 編集フォーム
 const EditForm =
   ({ newTitle, setNewTitle, handleEditTodo, handleCloseEditForm }) =>
 {
+
   return (
     <>
       <input
